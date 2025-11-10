@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Students Initiative — ₹99 में Register करो | Jobs & Skills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<style>
+:root{
+  --bg:#0a0a0a;
+  --panel:#1a1a1a;
+  --muted:#aaaaaa;
+  --text:#eaeef3;
+  --accent:#E50914;
+  --accent-dark:#cc0810;
+  --ok:#2ecc71;
+  --ring:#2a2a2a;
+  --radius:6px;
+  --shadow:0 10px 30px rgba(229, 9, 20, 0.2);
+  --max:1200px;
+}
+
+/* RESET */
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+
+/* OFFER BAR (sticky, reports height via CSS var) */
+.offer{
+  position:sticky; top:0; z-index:60;
+  background: linear-gradient(90deg, #E50914 0%, #cc0810 100%);
+  color:#fff; text-align:center; padding:.8rem .75rem;
+  font-weight:700; letter-spacing:.2px; font-size:0.9rem;
+  animation: slideDown 0.5s ease-out;
+}
+@keyframes slideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+.offer small{display:block; opacity:.95; font-weight:600; font-size:0.8rem; margin-top:0.2rem}
+
+/* HEADER */
+.header{
+  position:sticky; top:var(--offerH,0px); z-index:50;
+  backdrop-filter:saturate(180%) blur(10px);
+  background:rgba(10, 10, 10, 0.97); border-bottom:1px solid rgba(229, 9, 20, 0.2);
+}
+.nav{max-width:var(--max);margin:auto;display:flex;align-items:center;gap:10px; padding:1rem 1.5rem}
+.brand{display:flex;align-items:center;gap:.7rem;font-weight:800; font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:2px; color:var(--accent)}
+.nav a.cta{
+  margin-left:auto; background:var(--accent); color:#fff; padding:.65rem 1.2rem;
+  border-radius:6px; font-weight:700; box-shadow:var(--shadow); transition:all 0.3s ease;
+}
+.nav a.cta:hover{background:var(--accent-dark); transform:translateY(-2px)}
+
+/* HERO */
+.hero{max-width:var(--max);margin:auto; padding:calc(20px + var(--offerH,0px)) 1.5rem 2rem}
+h1{font-family:'Bebas Neue',sans-serif; font-size:clamp(28px,6vw,4rem); line-height:1.1; margin:.4rem 0 1rem; letter-spacing:3px; background:linear-gradient(90deg, #ffffff 0%, #E50914 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text}
+.lead{color:var(--muted);font-size:1.1rem; line-height:1.6}
+.cta-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{
+  background:#ffffff; color:#111; padding:1rem 1.5rem; border-radius:6px;
+  font-weight:700; border:0; cursor:pointer; transition:all 0.3s ease; font-size:1rem;
+}
+.btn:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+.btn:active{transform:translateY(0)}
+.btn-primary{background:var(--accent); color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-secondary{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn-secondary:hover{background:var(--accent); color:#fff}
+
+/* STAT STRIP */
+.stats{max-width:var(--max);margin:1.5rem auto 2rem; padding:0 1.5rem;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem}
+.stat{background:rgba(229, 9, 20, 0.1); border:1px solid rgba(229, 9, 20, 0.3); border-radius:var(--radius);
+  padding:1.5rem;text-align:center; transition:all 0.3s ease}
+.stat:hover{border-color:var(--accent); background:rgba(229, 9, 20, 0.15); transform:translateY(-5px)}
+.stat b{display:block;font-size:clamp(1.4rem,4vw,2.5rem); color:var(--accent); font-family:'Bebas Neue',sans-serif; letter-spacing:2px}
+.stat span{color:var(--muted);font-size:.95rem; font-weight:500}
+
+/* SECTIONS */
+.section{max-width:var(--max);margin:0 auto; padding:3rem 1.5rem}
+.section h2{font-family:'Bebas Neue',sans-serif; font-size:clamp(22px,5vw,2.8rem); margin:0 0 2rem; letter-spacing:2px}
+.grid{display:grid; gap:1.5rem}
+.card{
+  background:linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%); border:1px solid rgba(229, 9, 20, 0.2); border-radius:var(--radius);
+  padding:1.5rem; box-shadow:var(--shadow); transition:all 0.3s ease
+}
+.card:hover{border-color:var(--accent); background:linear-gradient(135deg, #1a0a0a 0%, #0f0f0f 100%); box-shadow:0 10px 30px rgba(229, 9, 20, 0.25); transform:translateY(-5px)}
+.card h3{margin:.2rem 0 .8rem; font-size:1.1rem; color:var(--accent); font-family:'Bebas Neue',sans-serif; letter-spacing:1px}
+.card p{color:var(--muted); line-height:1.6}
+
+/* FEATURES GRID */
+.features{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+/* PRICING */
+.price{
+  display:grid; grid-template-columns:1fr; max-width:500px;
+  margin:0 auto; text-align:left
+}
+.price .tag{font-family:'Bebas Neue',sans-serif; font-size:3rem; font-weight:800; color:var(--accent); letter-spacing:2px}
+.badge{display:inline-block; padding:.5rem .8rem; border:1px solid rgba(229, 9, 20, 0.3); background:rgba(229, 9, 20, 0.08); border-radius:6px;
+  color:var(--accent); font-size:.85rem; font-weight:600; margin-right:0.5rem; margin-bottom:0.5rem}
+
+/* PRICING FEATURES LIST */
+.price ul{margin:1.2rem 0 0 1.5rem; color:var(--muted); list-style:none; padding:0}
+.price ul li{margin:0.8rem 0; padding-left:1.5rem; position:relative}
+.price ul li::before{content:'✓'; position:absolute; left:0; color:var(--accent); font-weight:bold; font-size:1.2rem}
+
+/* TESTIMONIALS – mobile-first snap slider */
+.slider{
+  display:flex; gap:1rem; overflow:auto; scroll-snap-type:x mandatory; padding-bottom:.5rem; scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+}
+.slide{scroll-snap-align:center; min-width:85%; flex:0 0 auto; scroll-snap-stop:always}
+.quote{font-style:italic; color:#cccccc; line-height:1.6; font-size:0.95rem}
+.who{margin-top:.8rem; color:var(--muted); font-weight:600; font-size:0.9rem}
+
+/* TRUST */
+.trust-badges{display:flex;flex-wrap:wrap;gap:.6rem; margin-top:1rem}
+.trust-badges span{border:1px solid rgba(229, 9, 20, 0.2); background:var(--panel); padding:.7rem 1rem; border-radius:6px; font-size:0.9rem; font-weight:500}
+
+/* FAQ */
+.faq details{border:1px solid rgba(229, 9, 20, 0.2);border-radius:6px;background:var(--panel);padding:1rem}
+.faq details+details{margin-top:.7rem}
+.faq summary{cursor:pointer;font-weight:700; color:var(--text); font-size:0.95rem}
+.faq details[open]{background:rgba(229, 9, 20, 0.08)}
+.faq details p{color:var(--muted); margin-top:0.8rem; line-height:1.6}
+
+/* FORM CONTAINER */
+.form-container{
+  background:linear-gradient(135deg, rgba(229, 9, 20, 0.1) 0%, rgba(229, 9, 20, 0.05) 100%);
+  border:1px solid rgba(229, 9, 20, 0.3);
+  border-radius:var(--radius);
+  padding:2rem;
+  max-width:500px;
+  margin:2rem auto;
+}
+.form-container h3{color:var(--accent); margin-bottom:1.2rem; font-family:'Bebas Neue',sans-serif; letter-spacing:1px; font-size:1.3rem}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block; color:var(--muted); margin-bottom:0.5rem; font-weight:500; font-size:0.9rem}
+.form-group input{
+  width:100%; padding:0.8rem; background:rgba(10, 10, 10, 0.8); border:1px solid rgba(229, 9, 20, 0.2);
+  color:#fff; border-radius:6px; font-family:Inter,sans-serif; transition:all 0.3s ease; font-size:1rem;
+}
+.form-group input:focus{outline:none; border-color:var(--accent); background:rgba(16, 16, 16, 0.9); box-shadow:0 0 10px rgba(229, 9, 20, 0.2)}
+
+/* COMMUNITY SECTION */
+.community-section{background:#0f0f0f; text-align:center}
+.community-section h2{color:var(--accent)}
+.community-section p{color:var(--muted); max-width:600px; margin:1rem auto}
+
+/* FOOTER */
+.footer{border-top:1px solid rgba(229, 9, 20, 0.2); color:var(--muted); background:#000000}
+.footer .wrap{max-width:var(--max);margin:auto;padding:1.5rem 1.5rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap; font-size:0.85rem}
+.footer a{color:#9ecbff; transition:color 0.3s}
+.footer a:hover{color:var(--accent)}
+
+/* WHATSAPP FLOAT */
+.whatsapp-float{
+  position:fixed; bottom:20px; right:20px; background:#25D366; color:#fff;
+  padding:1rem 1.2rem; border-radius:50px; font-weight:700; text-decoration:none;
+  box-shadow:0 4px 12px rgba(0,0,0,0.4); transition:all 0.3s ease; z-index:999;
+  font-size:0.9rem; display:flex; align-items:center; gap:0.5rem;
+}
+.whatsapp-float:hover{background:#20b958; transform:scale(1.1); box-shadow:0 6px 16px rgba(0,0,0,0.5)}
+.whatsapp-float:active{transform:scale(0.95)}
+
+/* SWIPER CUSTOMIZATION */
+.swiper-button-next, .swiper-button-prev{color:var(--accent); width:40px; height:40px}
+
+/* MEDIA QUERIES */
+@media (min-width:740px){
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:2rem; padding:calc(20px + var(--offerH,0px)) 2rem 3rem}
+  .slide{min-width:350px}
+  .nav{padding:1rem 2rem}
+}
+
+@media (max-width:768px){
+  .nav{padding:0.8rem 1.2rem}
+  .brand{font-size:1.4rem}
+  .nav a.cta{padding:0.55rem 1rem; font-size:0.9rem}
+  .hero{padding:calc(15px + var(--offerH,0px)) 1.2rem 1.5rem}
+  h1{font-size:clamp(24px,5vw,2.5rem)}
+  .lead{font-size:0.95rem}
+  .cta-row{gap:0.6rem; margin-top:1.2rem}
+  .btn{padding:0.9rem 1.2rem; font-size:0.95rem}
+  .section{padding:2rem 1.2rem}
+  .section h2{font-size:clamp(18px,4.5vw,2rem); margin-bottom:1.5rem}
+  .grid{gap:1.2rem}
+  .card{padding:1.2rem}
+  .stat{padding:1.2rem}
+  .stat b{font-size:clamp(1.2rem,4vw,2rem)}
+  .form-container{padding:1.5rem 1.2rem}
+  .price .tag{font-size:2.4rem}
+  .trust-badges{gap:0.5rem}
+  .trust-badges span{padding:0.55rem 0.8rem; font-size:0.8rem}
+  .footer .wrap{padding:1.2rem 1.2rem; font-size:0.75rem}
+}
+
+@media (max-width:480px){
+  .offer{font-size:0.75rem; padding:0.6rem}
+  .offer small{font-size:0.7rem; margin-top:0.15rem}
+  .nav{padding:0.7rem 1rem; gap:0.5rem}
+  .brand{font-size:1.2rem; letter-spacing:1px}
+  .nav a.cta{padding:0.5rem 0.8rem; font-size:0.8rem}
+  .hero{padding:calc(12px + var(--offerH,0px)) 1rem 1.2rem}
+  h1{font-size:1.8rem; margin-bottom:0.8rem}
+  .lead{font-size:0.9rem; line-height:1.5}
+  .cta-row{flex-direction:column; gap:0.6rem}
+  .btn{padding:0.85rem 1rem; font-size:0.9rem; width:100%}
+  .btn-secondary{width:100%}
+  .stats{gap:0.8rem; padding:0 1rem}
+  .stat{padding:1rem}
+  .stat b{font-size:1.5rem}
+  .stat span{font-size:0.8rem}
+  .section{padding:1.8rem 1rem}
+  .section h2{font-size:1.4rem; margin-bottom:1.2rem}
+  .card{padding:1rem}
+  .card h3{font-size:1rem; margin-bottom:0.6rem}
+  .card p{font-size:0.9rem}
+  .form-container{padding:1.5rem 1rem; margin:1.5rem 0}
+  .form-group input{padding:0.75rem; font-size:0.9rem}
+  .price .tag{font-size:2rem}
+  .badge{padding:0.4rem 0.6rem; font-size:0.75rem}
+  .quote{font-size:0.85rem}
+  .who{font-size:0.8rem}
+  .whatsapp-float{bottom:12px; right:12px; padding:0.8rem 1rem; font-size:0.75rem}
+  .trust-badges span{padding:0.5rem 0.7rem; font-size:0.75rem}
+  .footer .wrap{flex-direction:column; gap:0.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Sticky Offer (height auto-measured) -->
+<div class="offer" id="offerBar">
+  🚀 Limited Time: Register @ ₹99 Today!
+  <small>Offer Ends In: <span id="timer">12:00:00</span></small>
+</div>
+
+<header class="header">
+  <nav class="nav">
+    <div class="brand">SI</div>
+    <a class="cta" href="#pricing">Register ₹99</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home" data-aos="fade-up">
+    <div>
+      <h1>REGISTER & BECOME AN AGENT</h1>
+      <p class="lead">
+        In-demand skills seekho, real projects par kaam karo, aur study ke saath income build karo.
+        5,000+ agents already earning with Students Initiative.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">Register Now</a>
+        <a class="btn btn-secondary" href="#skills">See Skills</a>
+      </div>
+      <div style="margin-top:12px"><span class="badge">Lifetime access</span> <span class="badge">Just ₹99</span></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">What you'll do</h3>
+      <p>Content ops, social media, theme pages, basic design, research & outreach — sab guided tasks.</p>
+      <p>60-day hands-on track + reviews & feedback se growth.</p>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF STATS -->
+  <section class="stats section" aria-label="stats">
+    <div class="stat" data-aos="fade-up">
+      <b>5,000+</b>
+      <span>Active Agents</span>
+    </div>
+    <div class="stat" data-aos="fade-up" data-aos-delay="100">
+      <b>₹50L+</b>
+      <span>Total Payouts</span>
+    </div>
+    <div class="stat" data-aos="fade-up" data-aos-delay="200">
+      <b>50+</b>
+      <span>College Partners</span>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <h2 data-aos="fade-up">PROFESSIONAL SKILLS YOU'LL LEARN</h2>
+    <div class="grid features">
+      <article class="card" data-aos="fade-up">
+        <h3>📱 Digital Marketing</h3>
+        <p>SEO, social media, content systems, paid ads, analytics.</p>
+      </article>
+      <article class="card" data-aos="fade-up" data-aos-delay="100">
+        <h3>💻 Web & No-Code</h3>
+        <p>Landing pages, analytics setup, forms, automations, Zapier.</p>
+      </article>
+      <article class="card" data-aos="fade-up" data-aos-delay="200">
+        <h3>🎨 Design Ops</h3>
+        <p>Brand kits, post templates, shorts/reel workflows, Figma.</p>
+      </article>
+      <article class="card" data-aos="fade-up" data-aos-delay="300">
+        <h3>⚙️ Client Ops</h3>
+        <p>Brief to deliverable loops, documentation, project management.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE -->
+  <section class="section" id="why">
+    <h2 data-aos="fade-up">WHY CHOOSE STUDENTS INITIATIVE</h2>
+    <div class="grid features">
+      <div class="card" data-aos="fade-up">
+        <h3>👥 Student-Centric</h3>
+        <p>Built by students, for students — practical & outcome-oriented.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <h3>📅 60-Day Track</h3>
+        <p>Weekly goals + mentor feedback. Consistency = exponential growth.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="200">
+        <h3>🌐 Network & Leads</h3>
+        <p>Community collabs, gigs, internships & referrals channel.</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="300">
+        <h3>✅ Transparent</h3>
+        <p>No fake claims. Work first, results follow. All policies clear.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <h2 data-aos="fade-up">COMPLETE ACCESS PASS</h2>
+    <div class="price card" data-aos="fade-up">
+      <div class="tag">₹99</div>
+      <p class="muted" style="margin-top:.3rem">One-time registration for lifetime community access & learning resources.</p>
+      <ul>
+        <li>60-day guided track + templates & checklists</li>
+        <li>Live Q&A, feedback, interview prep</li>
+        <li>Community projects & earning opportunities</li>
+        <li>Lifetime access to resources & updates</li>
+        <li>Professional certification</li>
+        <li>24/7 community support</li>
+      </ul>
+      <div class="cta-row" style="margin-top:1.2rem">
+        <a class="btn btn-primary" href="https://your-cashfree-link.com">Pay Securely ₹99</a>
+        <a class="btn btn-secondary" href="https://wa.me/919521104769">WhatsApp Support</a>
+      </div>
+      <small class="muted" style="margin-top:.8rem; display:block">⚠️ Registration is for community & training access. Salary/placements are not guaranteed. See ToS.</small>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="section">
+    <h2 data-aos="fade-up">GET STARTED IN 3 STEPS</h2>
+    <div class="form-container" data-aos="fade-up">
+      <h3>📋 Fill Your Details</h3>
+      <form id="leadForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Your Name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="whatsapp">WhatsApp Number</label>
+          <input type="tel" id="whatsapp" placeholder="+91 98XXXXXXXX" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">→ Proceed to Payment</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="stories">
+    <h2 data-aos="fade-up">OUR AGENTS IN ACTION</h2>
+    <div class="slider">
+      <article class="card slide" data-aos="fade-up">
+        <p class="quote">"₹99 laga, first month me ₹15K earned from theme page + freelance edits. Sab real!"</p>
+        <p class="who">Aditi · Agent ID 5202</p>
+      </article>
+      <article class="card slide" data-aos="fade-up">
+        <p class="quote">"College ke saath 60-day track ne routine bana diya. Ab 3 clients retained, ₹10K+/month."</p>
+        <p class="who">Ishaan · Jaipur</p>
+      </article>
+      <article class="card slide" data-aos="fade-up">
+        <p class="quote">"Design ops + reels system → society page 0→20k followers in 6 weeks! Insane growth."</p>
+        <p class="who">Meera · Pune</p>
+      </article>
+      <article class="card slide" data-aos="fade-up">
+        <p class="quote">"Join kar lia ₹99 laga. Ab referrals se passive income aa raha + projects bhi."</p>
+        <p class="who">Vikram · Delhi</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- TRUST / SECURITY -->
+  <section class="section" id="trust">
+    <h2 data-aos="fade-up">🔒 SAFE & SECURE PAYMENT</h2>
+    <p class="muted">Payments processed via industry-grade gateways with SSL, OTP & encryption.</p>
+    <div class="trust-badges">
+      <span>🔐 Cashfree Verified</span>
+      <span>✓ 256-bit SSL</span>
+      <span>💳 UPI / Cards / NetBanking</span>
+      <span>⚡ Instant Confirmation</span>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <h2 data-aos="fade-up">FAQs</h2>
+    <details data-aos="fade-up">
+      <summary>Salary guarantee hai?</summary>
+      <p>Nahi. Aapko skills + projects + opportunities milte hain. Earnings depend on your work output & consistency. Placements are not guaranteed — it's effort-based.</p>
+    </details>
+    <details data-aos="fade-up">
+      <summary>Registration me kya include hai?</summary>
+      <p>Community access, 60-day track, resources, feedback, live Q&A, networking, earning opportunities channel, & lifetime updates.</p>
+    </details>
+    <details data-aos="fade-up">
+      <summary>Refund policy?</summary>
+      <p>Payment ke 24 hours ke andar genuine payment issues par support help karta hai. Otherwise registration non-refundable, but lifetime access milta hai.</p>
+    </details>
+    <details data-aos="fade-up">
+      <summary>Kitne time lagta hai first earning?</summary>
+      <p>Depends on your hustle. Some agents earn in week 1, some in week 3. Consistent work → consistent income. No shortcuts.</p>
+    </details>
+  </section>
+
+  <!-- COMMUNITY SECTION -->
+  <section class="section community-section" data-aos="fade-up">
+    <h2>🚀 JOIN THE SI COMMUNITY</h2>
+    <p>Connect with 5,000+ agents. Learn together. Earn together. Grow exponentially.</p>
+    <a class="btn btn-primary" href="https://chat.whatsapp.com/">Join WhatsApp Community</a>
+  </section>
+</main>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/919521104769?text=Hi%20SI%2C%20I%20want%20to%20register%20and%20become%20an%20agent." class="whatsapp-float" target="_blank">
+  💬 Chat Support
+</a>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>© 2025 Students Initiative • Built for students, by students</div>
+    <div><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></div>
+  </div>
+</footer>
+
+<!-- LIBRARIES -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+// ---- AOS Init
+AOS.init({duration:800,easing:'ease-in-out',once:true});
+
+// ---- Sticky offer height → header offset
+function setOfferHeight(){
+  const el = document.getElementById('offerBar');
+  const h = el ? el.getBoundingClientRect().height : 0;
+  document.documentElement.style.setProperty('--offerH', h+'px');
+}
+window.addEventListener('load', setOfferHeight);
+window.addEventListener('resize', setOfferHeight);
+
+// ---- Simple countdown (12h)
+(function(){
+  const el = document.getElementById('timer');
+  const end = Date.now() + 12*60*60*1000;
+  function tick(){
+    const t = Math.max(0, end - Date.now());
+    const h = Math.floor(t/3.6e6).toString().padStart(2,'0');
+    const m = Math.floor((t%3.6e6)/6e4).toString().padStart(2,'0');
+    const s = Math.floor((t%6e4)/1e3).toString().padStart(2,'0');
+    if(el) el.textContent = `${h}:${m}:${s}`;
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+// ---- Swiper
+new Swiper('.slider', {
+  loop:true,
+  autoplay:{delay:5000},
+  navigation:{nextEl:'.swiper-button-next',prevEl:'.swiper-button-prev'},
+  slidesPerView:1,
+  spaceBetween:20,
+  breakpoints:{768:{slidesPerView:2}}
+});
+
+// ---- Form Submit
+document.getElementById('leadForm').addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const phone = document.getElementById('whatsapp').value;
+  alert(`Thanks ${name}! Redirecting to secure payment...`);
+  // Replace with actual payment gateway
+  // window.location.href = `https://your-cashfree.com/?name=${name}&email=${email}&phone=${phone}`;
+});
+
+// ---- Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',(e)=>{
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth'});
+    }
+  });
+});
+</script>
+</body>
+</html>
